@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>180 DAYS</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050505;
+    color: #d0d0d0;
+    font-family: Consolas, monospace;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 15px;
+    font-weight: normal;
+    letter-spacing: 8px;
+    color: #777;
+    margin-bottom: 45px;
+}
+
+#timer {
+    font-size: clamp(30px, 8vw, 75px);
+    letter-spacing: 4px;
+    color: #e5e5e5;
+    font-variant-numeric: tabular-nums;
+}
+
+.labels {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 15px;
+    color: #555;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.status {
+    margin-top: 55px;
+    color: #444;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>COUNTDOWN</h1>
+
+    <div id="timer">180:00:00:00</div>
+
+    <div class="labels">
+        <span>DAYS</span>
+        <span>HOURS</span>
+        <span>MINUTES</span>
+        <span>SECONDS</span>
+    </div>
+
+    <div class="status" id="status">
+        SYSTEM ACTIVE
+    </div>
+
+</div>
+
+<script>
+
+// ФИКСИРОВАННАЯ ДАТА ОКОНЧАНИЯ (UTC)
+const END_DATE = new Date("2027-06-17T20:44:00Z").getTime();
+
+function updateTimer() {
+
+    const now = Date.now();
+    let remaining = Math.max(0, END_DATE - now);
+
+    const days = Math.floor(remaining / 86400000);
+    remaining %= 86400000;
+
+    const hours = Math.floor(remaining / 3600000);
+    remaining %= 3600000;
+
+    const minutes = Math.floor(remaining / 60000);
+    remaining %= 60000;
+
+    const seconds = Math.floor(remaining / 1000);
+
+    const format = n => String(n).padStart(2, "0");
+
+    document.getElementById("timer").textContent =
+        `${format(days)}:${format(hours)}:${format(minutes)}:${format(seconds)}`;
+
+    if (END_DATE <= now) {
+        document.getElementById("status").textContent = "TIME EXPIRED";
+    }
+}
+
+updateTimer();
+setInterval(updateTimer, 1000);
+
+</script>
+
+</body>
+</html>
